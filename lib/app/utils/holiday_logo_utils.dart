@@ -26,6 +26,21 @@ abstract final class HolidayLogoUtils {
     return holidayAssets[id] ?? fallback;
   }
 
+  /// Returns the holiday tray icon asset path when today is inside a holiday
+  /// window (`.ico` on Windows, `.png` on macOS/Linux), or `null` otherwise.
+  static String? currentTrayIconAsset({
+    bool isWindows = false,
+    DateTime? now,
+  }) {
+    final id = activeHolidayId(now: now);
+    if (id == null) {
+      return null;
+    }
+    return isWindows
+        ? 'assets/images/holidays/$id.ico'
+        : 'assets/images/holidays/$id.png';
+  }
+
   /// Returns the active holiday key for [now] (defaults to local `DateTime.now()`),
   /// or `null` if today is not within a holiday window.
   static String? activeHolidayId({DateTime? now}) {
